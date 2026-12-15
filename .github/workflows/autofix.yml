@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
-        uses: wevm/actions/.github/actions/pnpm@e0e99cfdac7c74eadc3ee7281015c0bf0496d6ac
+        uses: wevm/actions/.github/actions/pnpm@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
 
       - name: Check code
         run: pnpm check
@@ -30,7 +30,7 @@ jobs:
         run: pnpm version:update
 
       - name: Apply fixes
-        uses: wevm/actions/vendor/autofix-ci/action/v1.3.2@e0e99cfdac7c74eadc3ee7281015c0bf0496d6ac
+        uses: wevm/actions/vendor/autofix-ci/action/v1.3.2@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
         with:
           fail-fast: false
           commit-message: 'ci: apply automated fixes'

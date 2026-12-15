@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
-        uses: wevm/actions/.github/actions/pnpm@e0e99cfdac7c74eadc3ee7281015c0bf0496d6ac
+        uses: wevm/actions/.github/actions/pnpm@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
 
       - name: Check repo
         run: pnpm check:repo
@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
-        uses: wevm/actions/.github/actions/pnpm@e0e99cfdac7c74eadc3ee7281015c0bf0496d6ac
+        uses: wevm/actions/.github/actions/pnpm@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
 
       - name: Build
         run: pnpm build
@@ -70,7 +70,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
-        uses: wevm/actions/.github/actions/pnpm@e0e99cfdac7c74eadc3ee7281015c0bf0496d6ac
+        uses: wevm/actions/.github/actions/pnpm@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
 
       - name: Use `typescript@${{ matrix.version }}`
         run: pnpm add -D -w typescript@${{ matrix.version }}
@@ -99,12 +99,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
-        uses: wevm/actions/.github/actions/pnpm@e0e99cfdac7c74eadc3ee7281015c0bf0496d6ac
+        uses: wevm/actions/.github/actions/pnpm@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
 
       - name: Run tests
         run: pnpm test:cov
 
       - name: Upload coverage reports to Codecov
-        uses: wevm/actions/vendor/codecov/codecov-action/v7.1.1@e0e99cfdac7c74eadc3ee7281015c0bf0496d6ac
+        uses: wevm/actions/vendor/codecov/codecov-action/v7.1.1@a48ae01b0813ecd847b1edfaaff27c7271c9a6fb
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
