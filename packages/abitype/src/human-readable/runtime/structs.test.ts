@@ -213,3 +213,36 @@ test.todo('throws if property is missing semicolon', () => {
     parseStructs(['struct Foo { string bar; address baz }']),
   ).toThrowErrorMatchingInlineSnapshot()
 })
+
+test('parses inline tuple fields inside structs', () => {
+  expect(
+    parseStructs([
+      'struct Outer { (uint256 x, address y) inner; (bool flag)[] flags; (bytes32 h)[2] fixedFlags; }',
+    ]),
+  ).toEqual({
+    Outer: [
+      {
+        type: 'tuple',
+        name: 'inner',
+        components: [
+          { type: 'uint256', name: 'x' },
+          { type: 'address', name: 'y' },
+        ],
+      },
+      {
+        type: 'tuple[]',
+        name: 'flags',
+        components: [{ type: 'bool', name: 'flag' }],
+      },
+      {
+        type: 'tuple[2]',
+        name: 'fixedFlags',
+        components: [{ type: 'bytes32', name: 'h' }],
+      },
+    ],
+  })
+
+  expect(() => parseStructs(['struct Bad { tuple bar; }'])).toThrow(
+    'Type "tuple" is not a valid ABI type.',
+  )
+})
