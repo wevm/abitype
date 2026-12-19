@@ -64,7 +64,11 @@ function resolveStructs(
   const length = abiParameters.length
   for (let i = 0; i < length; i++) {
     const abiParameter = abiParameters[i]!
-    const isTuple = isTupleRegex.test(abiParameter.type)
+    const isTuple =
+      isTupleRegex.test(abiParameter.type) ||
+      ('components' in abiParameter &&
+        Array.isArray(abiParameter.components) &&
+        /^tuple(?:\[\d*\])*$/.test(abiParameter.type))
     if (isTuple) components.push(abiParameter)
     else {
       const match = execTyped<{ array?: string; type: string }>(
